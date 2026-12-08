@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle Financeiro - Tatiane Dutra</title>
+    <!-- Vinculando o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Fluxo de Caixa & Vendas — Tatiane Dutra</h1>
+
+      <!-- Painel de Resumos -->
+      <div class="dashboard">
+        <div class="card entradas">
+          Entradas (Recebimentos)
+          <p id="totalEntradas">R$ 0,00</p>
+        </div>
+        <div class="card saidas">
+          Saídas (Pagamentos)
+          <p id="totalSaidas">R$ 0,00</p>
+        </div>
+        <div class="card saldo">
+          Saldo em Caixa
+          <p id="totalSaldo">R$ 0,00</p>
+        </div>
+      </div>
+
+      <!-- Bloco de Vendas -->
+      <h2>Registrar Nova Venda</h2>
+      <form id="formVenda" class="form-grid">
+        <div class="form-group">
+          <label for="vendaCliente">Nome do Cliente</label>
+          <input
+            type="text"
+            id="vendaCliente"
+            placeholder="Ex: Maria Silva"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="vendaValor">Valor Total (R$)</label>
+          <input
+            type="number"
+            step="0.01"
+            id="vendaValor"
+            placeholder="0,00"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="vendaData">Data da Venda</label>
+          <input type="date" id="vendaData" required />
+        </div>
+        <button type="submit">Salvar Registro de Venda</button>
+      </form>
+
+      <!-- Bloco de Despesas / Lançamentos Gerais -->
+      <h2>Registrar Outros Pagamentos ou Recebimentos</h2>
+      <form id="formLancamento" class="form-grid">
+        <div class="form-group">
+          <label for="lanTipo">Tipo de Operação</label>
+          <select id="lanTipo">
+            <option value="pagamento">Pagamento (Saída / Despesa)</option>
+            <option value="recebimento">Recebimento (Entrada Avulsa)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="lanDescricao">Descrição / Histórico</label>
+          <input
+            type="text"
+            id="lanDescricao"
+            placeholder="Ex: Compra de tecidos, Luz, etc."
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="lanValor">Valor (R$)</label>
+          <input
+            type="number"
+            step="0.01"
+            id="lanValor"
+            placeholder="0,00"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="lanData">Data</label>
+          <input type="date" id="lanData" required />
+        </div>
+        <div class="form-group">
+          <label for="lanStatus">Status Financeiro</label>
+          <select id="lanStatus">
+            <option value="Concluído">Concluído (Pago/Recebido)</option>
+            <option value="Pendente">Pendente (A pagar/A receber)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-secundario">
+          Salvar Movimentação
+        </button>
+      </form>
+
+      <!-- Extrato e Listagem -->
+      <h2>Extrato de Lançamentos</h2>
+      <div class="table-wrapper">
+        <table id="tabelaExtrato">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição / Cliente</th>
+              <th>Fluxo</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Inserido dinamicamente via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vinculando o arquivo JavaScript externo -->
+    <script src="app.js"></script>
+  </body>
+</html>
